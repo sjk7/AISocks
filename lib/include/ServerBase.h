@@ -125,7 +125,8 @@ template <typename ClientData> class ServerBase {
                    static_cast<int>(result.error()), result.message().c_str());
             fprintf(stderr, "FATAL: Cannot start server - port %d is already in use or invalid\n",
                    args.port.value());
-            exit(1);
+            // exit(1); // NO! Bad form!
+            
         }
     }
 

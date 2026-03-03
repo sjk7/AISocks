@@ -633,19 +633,6 @@ int main() {
         
         printf("%s", ServerStrings::STARTING);
         printf("%s%s\n", ServerStrings::SERVING_FROM, config.documentRoot.c_str());
-        printf("%s", ServerStrings::GUIDE_HEADER);
-        printf("%s", ServerStrings::AUTH_SECTION);
-        printf("%s", ServerStrings::DIR_SECTION);
-        printf("%s", ServerStrings::FILE_SECTION);
-        printf("%s", ServerStrings::ACCESS_SECTION);
-        printf("%s", ServerStrings::MIME_SECTION);
-        printf("%s", ServerStrings::PERF_SECTION);
-        printf("%s", ServerStrings::ERROR_SECTION);
-        printf("%s", ServerStrings::DEVTOOLS_SECTION);
-        printf("%s", ServerStrings::LOG_SECTION);
-        printf("%s", ServerStrings::CHECKLIST_SECTION);
-        printf("%s", ServerStrings::FEATURES_SECTION);
-        printf("%s", ServerStrings::PRESS_CTRL_C);
         
         server.run();
         
