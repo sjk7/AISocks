@@ -1,0 +1,1 @@
+Test project $HOME/Documents/code/AISocks/build-relwithdebinfo
