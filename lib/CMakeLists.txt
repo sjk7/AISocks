@@ -20,6 +20,7 @@ add_library(aiSocksLib STATIC
     src/FileIO.cpp
     src/FileCache.cpp
     src/HttpPollServer.cpp
+    src/HttpProtocolDispatcher.cpp
     src/HttpFileServer.cpp
     src/HttpRequest.cpp
     src/HttpResponse.cpp
