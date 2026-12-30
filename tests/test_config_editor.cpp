@@ -212,10 +212,10 @@ int main() {
         request.method = "POST";
         request.path = "/api/config/save";
         // JSON with log_max_size = 100MB (in bytes)
-        state.request = R"({
-            "logMaxSizeBytes": 104857600,
-            "logMaxFiles": 5
-        })";
+        // The handler finds the body by Content-Length, as in a real request.
+        const std::string body = R"({"logMaxSizeBytes": 104857600, "logMaxFiles": 5})";
+        state.request = "POST /api/config/save HTTP/1.1\r\nContent-Length: " + std::to_string(body.size())
+            + "\r\n\r\n" + body;
         
         server.testHandleSaveConfig(state, request);
         

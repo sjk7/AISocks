@@ -658,8 +658,11 @@ void HttpFileServer::handleGetCurrentConfig(HttpClientState& state) {
                     if (!sizeStr.empty() && sizeStr.back() == 'M') {
                         sizeStr.pop_back();
                     }
-                    size_t sizeMB = std::stoull(sizeStr);
-                    logMaxSize = (sizeMB == 0) ? (100 * 1024 * 1024) : (sizeMB * 1024 * 1024); // 0 = 100MB
+                    const unsigned long long sizeMB = std::stoull(sizeStr);
+                    // size_t is 32 bits in a 32-bit build: clamp rather than wrap round.
+                    const unsigned long long maxMB = SIZE_MAX / (1024 * 1024);
+                    logMaxSize = (sizeMB == 0) ? (100 * 1024 * 1024) // 0 = 100MB
+                        : static_cast<size_t>(sizeMB < maxMB ? sizeMB : maxMB) * 1024 * 1024;
                 }
             } else if (line.find("enable_log_rotation=") == 0) {
                 enableLogRotation = (line.find("true") != std::string::npos);
