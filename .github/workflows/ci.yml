@@ -1,22 +1,9 @@
 name: CI
 
+# Runs on every push, documentation-only ones included.
 on:
   push:
-    branches: ["main", "master", "secure", "combosrv"]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
-      - "html/**"
-      - ".gitignore"
-      - "LICENSE*"
   pull_request:
-    branches: ["main", "master", "secure", "combosrv"]
-    paths-ignore:
-      - "**/*.md"
-      - "docs/**"
-      - "html/**"
-      - ".gitignore"
-      - "LICENSE*"
   workflow_dispatch:
 
 # Cancel superseded runs on the same branch/PR to save runner minutes (no-op touch).
@@ -51,10 +38,6 @@ jobs:
           bash scripts/check_no_filesystem.sh
 
   build-and-test:
-    if: |
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && contains(fromJson('["refs/heads/main","refs/heads/master","refs/heads/secure"]'), github.ref)) ||
-      (github.event_name == 'pull_request' && contains(fromJson('["main","master","secure"]'), github.base_ref))
     needs: [preflight, no-filesystem]
     name: Build and Test
     runs-on: ${{ matrix.os }}
@@ -106,12 +89,11 @@ jobs:
           # Windows — Clang-cl (LLVM toolchain on Windows)
           - os: windows-latest
             compiler: clang-cl
+            cc: clang-cl
+            cxx: clang-cl
             cmake_generator: Ninja
             build_type: Debug
             tier: fast
-            env:
-              CC: clang-cl
-              CXX: clang-cl
 
           # ---------------------------------------------------------------
           # RelWithDebInfo legs (optimised + debug symbols)
@@ -293,10 +275,20 @@ jobs:
 
       # Set up MSVC compiler environment (cl.exe, link.exe in PATH)
       - name: Set up MSVC environment
-        if: startsWith(matrix.compiler, 'msvc')
+        if: startsWith(matrix.compiler, 'msvc') || matrix.compiler == 'clang-cl'
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
+
+      # The runner's own LLVM can be older than Visual Studio's C++ headers require; the copy bundled
+      # with Visual Studio always matches them.
+      - name: Use Visual Studio's clang-cl
+        if: matrix.compiler == 'clang-cl'
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:VCINSTALLDIR 'Tools\Llvm\x64\bin'
+          & (Join-Path $bin 'clang-cl.exe') --version
+          $bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       # ------------------------------------------------------------------ #
       # 3. Configure CMake                                                  #

@@ -20,8 +20,9 @@ using namespace aiSocks;
 // Test server with instrumented hooks
 class TestHttpServer : public HttpPollServer {
     public:
-    int responseBeginCount = 0;
-    int responseSentCount = 0;
+    // Written by the server thread and polled by the test thread.
+    std::atomic<int> responseBeginCount{0};
+    std::atomic<int> responseSentCount{0};
     std::atomic<bool> ready_{false};
 
     explicit TestHttpServer(const ServerBind& bind) : HttpPollServer(bind) {}

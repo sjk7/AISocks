@@ -84,7 +84,7 @@ endif()
 
 # Compiler-specific settings
 if(MSVC)
-    target_compile_options(aiSocksLib PRIVATE /W4 /WX /utf-8 /MP)
+    target_compile_options(aiSocksLib PRIVATE /W4 /WX /utf-8 $<$<CXX_COMPILER_ID:MSVC>:/MP>)
 else()
     target_compile_options(aiSocksLib PRIVATE -Wall -Wextra -Wpedantic -Werror -Wno-shadow)
     # Ensure debug symbols in Debug builds for Clang

@@ -474,3 +474,9 @@ slow-unit-*
 
 # CTest temporary files
 **/Testing/Temporary/
+
+# Generated files
+compile_commands*.json
+*.i
+*.ii
+*.PVS-Studio.*

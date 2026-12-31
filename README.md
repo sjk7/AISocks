@@ -1,5 +1,7 @@
 # aiSocks
 
+[![tests](https://github.com/sjk7/AISocks/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sjk7/AISocks/actions/workflows/ci.yml?query=branch%3Amain)
+
 > **Note:** This project was created entirely by AI (GitHub Copilot / Claude) under my direct supervision. The code is mine, but not physically typed by me.
 
 > **Note on Exceptions** The library does not throw exceptions willy-nilly. In fact, we do not throw them directly at all, currently.

@@ -7,6 +7,8 @@
 #   git config core.hooksPath .githooks
 #
 
+sh "$(git rev-parse --show-toplevel)/.githooks/check-commit.sh" || exit 1
+
 # Current user's home directory and username (resolved at runtime, never hardcoded)
 USER_HOME="$HOME"
 USER_NAME="$(whoami)"
